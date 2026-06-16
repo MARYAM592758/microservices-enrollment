@@ -1,0 +1,20 @@
+# Dossiers compilés par Maven (Java)
+**/target/
+target/
+
+# Fichiers logs
+*.log
+
+# Fichiers de configuration des IDE (à garder si vous voulez les partager)
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Dossier VS Code (si vous ne voulez pas partager vos préférences perso)
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

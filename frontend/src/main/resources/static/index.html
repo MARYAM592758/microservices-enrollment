@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enrollment Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Enrollment System</p>
+            <h1>Student course enrollment</h1>
+        </div>
+        <div class="status-pill" id="systemStatus">Gateway verification...</div>
+    </header>
+
+    <section class="workspace">
+        <aside class="panel student-panel">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Student</p>
+                    <h2>Dashboard access</h2>
+                </div>
+            </div>
+
+            <form id="studentForm" class="form-stack">
+                <label for="cnieInput">CNIE</label>
+                <div class="input-row">
+                    <input id="cnieInput" name="cnie" type="text" placeholder="CD2387" autocomplete="off" required>
+                    <button type="submit">Load</button>
+                </div>
+            </form>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span>Enrollments</span>
+                    <strong id="enrollmentCount">0</strong>
+                </div>
+                <div class="metric">
+                    <span>Available courses</span>
+                    <strong id="courseCount">0</strong>
+                </div>
+            </div>
+
+            <div class="validation-panel">
+                <div class="validation-row" id="studentValidation">
+                    <span class="check-dot"></span>
+                    <div>
+                        <strong>Student verified</strong>
+                        <small>CNIE is checked by Student Service</small>
+                    </div>
+                </div>
+                <div class="validation-row" id="courseValidation">
+                    <span class="check-dot"></span>
+                    <div>
+                        <strong>Course selected</strong>
+                        <small>Course is checked by Course Service</small>
+                    </div>
+                </div>
+                <div class="validation-row" id="capacityValidation">
+                    <span class="check-dot"></span>
+                    <div>
+                        <strong>Capacity available</strong>
+                        <small>Enrollment Service allows max 3 students</small>
+                    </div>
+                </div>
+            </div>
+
+            <form id="enrollForm" class="form-stack">
+                <label for="courseSelect">Course catalog</label>
+                <select id="courseSelect" required>
+                    <option value="">Loading courses...</option>
+                </select>
+                <button type="submit" class="primary-action" id="enrollButton" disabled>Enroll student</button>
+            </form>
+
+            <div class="capacity-list" id="capacityList"></div>
+
+            <p class="message" id="messageArea" role="status"></p>
+        </aside>
+
+        <section class="panel dashboard-panel">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Current enrollments</p>
+                    <h2 id="dashboardTitle">No student selected</h2>
+                </div>
+                <button id="refreshButton" type="button" class="secondary-action">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>CNIE</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="enrollmentTable">
+                    <tr>
+                        <td colspan="5" class="empty-cell">Enter a CNIE to load the dashboard.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
